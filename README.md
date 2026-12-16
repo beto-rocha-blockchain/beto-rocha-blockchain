@@ -132,34 +132,40 @@ Em paralelo ao protocolo, construo o **núcleo de liquidação e clearing da Ene
   </thead>
   <tbody>
     <tr>
-      <td><a href="https://github.com/beto-rocha-blockchain/ficha-stellar"><b>ficha-stellar</b></a></td>
-      <td>Ficha - pay-per-minute phone charging on Stellar; unused minutes come back. A keyless station, the FichaEscrow Soroban escrow (no admin, hash-chain refunds) and a public safety mode, on testnet. <a href="https://ficha-stellar.vercel.app">Live app</a>.</td>
-      <td align="center"><a href="https://github.com/beto-rocha-blockchain/ficha-stellar/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/ficha-stellar?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
-      <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/ficha-stellar?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/beto-rocha-blockchain/energypay-protocol"><b>energypay-protocol</b></a></td>
-      <td>Programmable settlement infrastructure for energy markets - Stellar, Soroban, stablecoins, x402 & WASM.</td>
-      <td align="center"><a href="https://github.com/beto-rocha-blockchain/energypay-protocol/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/energypay-protocol?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
-      <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/energypay-protocol?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
-    </tr>
-    <tr>
       <td><a href="https://github.com/beto-rocha-blockchain/energypay-protocol-mainnet"><b>energypay-protocol-mainnet</b></a></td>
-      <td>EnergyPay settlement infrastructure - production mainnet deployment.</td>
+      <td>EnergyPay's B2B settlement platform on Stellar Mainnet, built end to end: React 19 + TypeScript frontend, Node.js/Express backend, PostgreSQL (Supabase), JWT/RBAC, third-party integrations and an audit dashboard with verifiable evidence for every settlement.</td>
       <td align="center"><a href="https://github.com/beto-rocha-blockchain/energypay-protocol-mainnet/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/energypay-protocol-mainnet?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
       <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/energypay-protocol-mainnet?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
     </tr>
     <tr>
-      <td><a href="https://github.com/beto-rocha-blockchain/EnerTradeZK"><b>EnerTradeZK</b></a></td>
-      <td>Zero-Knowledge energy trading - private, verifiable settlement of sensitive positions.</td>
-      <td align="center"><a href="https://github.com/beto-rocha-blockchain/EnerTradeZK/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/EnerTradeZK?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
-      <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/EnerTradeZK?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
+      <td><a href="https://github.com/beto-rocha-blockchain/energypay-x402-kit"><b>energypay-x402-kit</b></a></td>
+      <td>Open-source (MIT) Express middleware that charges per API call via x402 in USDC - fail-closed, fully typed, with unit, integration and E2E tests of the 402 contract, validated with a real testnet settlement.</td>
+      <td align="center"><a href="https://github.com/beto-rocha-blockchain/energypay-x402-kit/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/energypay-x402-kit?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
+      <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/energypay-x402-kit?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/beto-rocha-blockchain/ficha-stellar"><b>ficha-stellar</b></a></td>
+      <td>Ficha - pay-per-minute phone charging on Stellar, taken to HackMeridian 2026 in Lisbon. A keyless station, the FichaEscrow Soroban escrow (no admin, hash-chain refunds) and a public safety mode, on testnet. <a href="https://ficha-stellar.vercel.app">Live app</a>.</td>
+      <td align="center"><a href="https://github.com/beto-rocha-blockchain/ficha-stellar/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/ficha-stellar?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
+      <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/ficha-stellar?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/beto-rocha-blockchain/energypay-tesouro-yield"><b>energypay-tesouro-yield</b></a></td>
+      <td>Brazil-first stablebond yield app that separates real yield from FX - full-stack TypeScript with a finance-grade breakdown of returns.</td>
+      <td align="center"><a href="https://github.com/beto-rocha-blockchain/energypay-tesouro-yield/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/energypay-tesouro-yield?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
+      <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/energypay-tesouro-yield?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
     </tr>
     <tr>
       <td><a href="https://github.com/beto-rocha-blockchain/StellarGrid"><b>StellarGrid</b></a></td>
       <td>Renewable-energy tokenization on Stellar/Soroban - STRGRID token (1 token = 1 kWh): Soroban smart contract live on testnet + oracle REST API.</td>
       <td align="center"><a href="https://github.com/beto-rocha-blockchain/StellarGrid/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/StellarGrid?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
       <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/StellarGrid?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/beto-rocha-blockchain/EnerTradeZK"><b>EnerTradeZK</b></a></td>
+      <td>Zero-Knowledge energy trading - private, verifiable settlement of sensitive positions. 6th place at ZK Verify 2025.</td>
+      <td align="center"><a href="https://github.com/beto-rocha-blockchain/EnerTradeZK/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/EnerTradeZK?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
+      <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/EnerTradeZK?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
     </tr>
   </tbody>
 </table>
@@ -176,13 +182,12 @@ Em paralelo ao protocolo, construo o **núcleo de liquidação e clearing da Ene
 
 </div>
 
-A family of open-source kits exploring confidential settlement, ramps, yield and agent payments on Stellar:
+More open-source kits from the summit, exploring confidential settlement, ramps, yield and agent payments on Stellar (the x402 kit is featured above):
 
 - [**energypay-b2b-confidential**](https://github.com/beto-rocha-blockchain/energypay-b2b-confidential) - confidential B2B settlement gate for Brazil's free energy market (Rust)
 - [**energypay-confidential-wallet**](https://github.com/beto-rocha-blockchain/energypay-confidential-wallet) - confidential-token wallet + durable event indexer
 - [**energypay-ramp-kit**](https://github.com/beto-rocha-blockchain/energypay-ramp-kit) - multi-anchor LATAM ramp router, SEP-38 as the conformance baseline
 - [**energypay-tesouro-yield**](https://github.com/beto-rocha-blockchain/energypay-tesouro-yield) - Brazil-first stablebond yield app separating real yield from FX
-- [**energypay-x402-kit**](https://github.com/beto-rocha-blockchain/energypay-x402-kit) - reusable x402 paywall middleware + agent-payable energy data API
 - [**stellar-agent-pay**](https://github.com/beto-rocha-blockchain/stellar-agent-pay) - CLI plugin completing the x402 pay-unlock loop from the terminal
 
 <br/>
