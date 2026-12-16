@@ -185,14 +185,6 @@ A family of open-source kits exploring confidential settlement, ramps, yield and
 - [**energypay-x402-kit**](https://github.com/beto-rocha-blockchain/energypay-x402-kit) - reusable x402 paywall middleware + agent-payable energy data API
 - [**stellar-agent-pay**](https://github.com/beto-rocha-blockchain/stellar-agent-pay) - CLI plugin completing the x402 pay-unlock loop from the terminal
 
-<div align="center">
-
-### Continuous Learning
-
-</div>
-
-Recent training with **Sebrae** (2026), in the Serratec innovation ecosystem: Blockchain as a Market Differentiator · Web3 & AI Applied to Business · Finance for Startups & Bio · Conecta Capital. Details on [LinkedIn](https://www.linkedin.com/in/robertoblockchainresources).
-
 <br/>
 
 <!-- ===================== GITHUB ACTIVITY ===================== -->
