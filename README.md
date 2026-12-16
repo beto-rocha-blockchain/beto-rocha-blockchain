@@ -28,6 +28,8 @@
 <!-- ===================== NOW ===================== -->
 <p align="center"><b>Recent highlight - HackMeridian 2026 (Lisbon): <a href="https://github.com/beto-rocha-blockchain/ficha-stellar">Ficha</a></b> - pay-per-minute phone charging on Stellar; unused minutes come back. <a href="https://youtu.be/cj7e7CjBzUM">Demo video (3 min)</a></p>
 
+<p align="center">🏆 <b>4th place - HackMeridian 2025</b> (<a href="https://github.com/beto-rocha-blockchain/amber-trade">Ambar Trade</a>) &nbsp;·&nbsp; <b>6th place - ZK Verify 2025</b> (<a href="https://github.com/beto-rocha-blockchain/EnerTradeZK">EnerTradeZK</a>) &nbsp;·&nbsp; HackMeridian 2026, Lisbon (<a href="https://github.com/beto-rocha-blockchain/ficha-stellar">Ficha</a>)</p>
+
 </div>
 
 <!-- ===================== ABOUT ===================== -->
@@ -148,6 +150,12 @@ Em paralelo ao protocolo, construo o **núcleo de liquidação e clearing da Ene
       <td>Ficha - pay-per-minute phone charging on Stellar, taken to HackMeridian 2026 in Lisbon. A keyless station, the FichaEscrow Soroban escrow (no admin, hash-chain refunds) and a public safety mode, on testnet. <a href="https://ficha-stellar.vercel.app">Live app</a>.</td>
       <td align="center"><a href="https://github.com/beto-rocha-blockchain/ficha-stellar/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/ficha-stellar?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
       <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/ficha-stellar?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/beto-rocha-blockchain/amber-trade"><b>amber-trade</b></a></td>
+      <td><b>Ambar Trade - 4th place at HackMeridian 2025.</b> Energy tokenization platform: Rust/Soroban contracts compiled to WASM, React frontend, backend and a PLD price oracle (CCEE) backing energy tokens.</td>
+      <td align="center"><a href="https://github.com/beto-rocha-blockchain/amber-trade/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/amber-trade?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
+      <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/amber-trade?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
     </tr>
     <tr>
       <td><a href="https://github.com/beto-rocha-blockchain/energypay-tesouro-yield"><b>energypay-tesouro-yield</b></a></td>
