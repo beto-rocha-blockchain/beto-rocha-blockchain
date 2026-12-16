@@ -192,12 +192,11 @@ Em paralelo ao protocolo, construo o **núcleo de liquidação e clearing da Ene
 
 </div>
 
-More open-source kits from the summit, exploring confidential settlement, ramps, yield and agent payments on Stellar (the x402 kit is featured above):
+More open-source kits from the summit, exploring confidential settlement, ramps, yield and agent payments on Stellar (the x402 kit and Tesouro yield are featured above):
 
 - [**energypay-b2b-confidential**](https://github.com/beto-rocha-blockchain/energypay-b2b-confidential) - confidential B2B settlement gate for Brazil's free energy market (Rust)
 - [**energypay-confidential-wallet**](https://github.com/beto-rocha-blockchain/energypay-confidential-wallet) - confidential-token wallet + durable event indexer
 - [**energypay-ramp-kit**](https://github.com/beto-rocha-blockchain/energypay-ramp-kit) - multi-anchor LATAM ramp router, SEP-38 as the conformance baseline
-- [**energypay-tesouro-yield**](https://github.com/beto-rocha-blockchain/energypay-tesouro-yield) - Brazil-first stablebond yield app separating real yield from FX
 - [**stellar-agent-pay**](https://github.com/beto-rocha-blockchain/stellar-agent-pay) - CLI plugin completing the x402 pay-unlock loop from the terminal
 
 <br/>
@@ -211,7 +210,7 @@ More open-source kits from the summit, exploring confidential settlement, ramps,
 
 <br/><br/>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=beto-rocha-blockchain&theme=tokyo-night&hide_border=true&area=true&radius=16&custom_title=Contribution%20Activity" alt="Contribution activity graph" width="100%" />
+<img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=beto-rocha-blockchain&theme=tokyo-night&hide_border=true&area=true&radius=16&custom_title=Contribution%20Activity" alt="Contribution activity graph" width="100%" />
 
 </div>
 
