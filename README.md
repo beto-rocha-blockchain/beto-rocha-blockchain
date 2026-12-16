@@ -26,7 +26,7 @@
 </p>
 
 <!-- ===================== NOW ===================== -->
-<p align="center"><b>At HackMeridian 2026 (Lisbon, 25-26 Oct): <a href="https://github.com/beto-rocha-blockchain/ficha-stellar">Ficha</a></b> - pay-per-minute phone charging on Stellar; unused minutes come back. <a href="https://youtu.be/cj7e7CjBzUM">Demo video (3 min)</a></p>
+<p align="center"><b>Recent highlight - HackMeridian 2026 (Lisbon): <a href="https://github.com/beto-rocha-blockchain/ficha-stellar">Ficha</a></b> - pay-per-minute phone charging on Stellar; unused minutes come back. <a href="https://youtu.be/cj7e7CjBzUM">Demo video (3 min)</a></p>
 
 </div>
 
@@ -45,23 +45,23 @@
 
 <div align="center">
 
-`Founder @ EnergyPay` &nbsp;·&nbsp; Petropolis, Rio de Janeiro, Brazil &nbsp;·&nbsp; [Portfolio](https://beto-rocha-blockchain.github.io/beto-rocha-blockchain/) &nbsp;·&nbsp; Energy x Blockchain
+`Founder @ EnergyPay` &nbsp;·&nbsp; Petrópolis, Rio de Janeiro, Brazil &nbsp;·&nbsp; [Portfolio](https://beto-rocha-blockchain.github.io/beto-rocha-blockchain/) &nbsp;·&nbsp; Energy x Blockchain
 
 <details>
-<summary><b>Sobre mim (Portugues)</b></summary>
+<summary><b>Sobre mim (Português)</b></summary>
 
 <br/>
 
-Sou **engenheiro fullstack & Web3** e **fundador da EnergyPay** - construindo **trilhos de liquidacao programaveis para o mercado de energia eletrica**, comecando pelo **Mercado Livre de Energia do Brasil (ACL)**.
+Sou **engenheiro fullstack & Web3** e **fundador da EnergyPay** - construindo **trilhos de liquidação programáveis para o mercado de energia elétrica**, começando pelo **Mercado Livre de Energia do Brasil (ACL)**.
 
-Meu trabalho une **comercializacao de energia e criptografia**: contratos inteligentes em **Stellar + Soroban**, liquidacao em **stablecoins**, pagamentos maquina-a-maquina via **x402** e **WebAssembly** para logica on-chain portavel e deterministica. Tambem atuo com **provas de conhecimento zero (ZK)** para manter operacoes comercialmente sensiveis privadas, porem verificaveis.
+Meu trabalho une **comercialização de energia e criptografia**: contratos inteligentes em **Stellar + Soroban**, liquidação em **stablecoins**, pagamentos máquina-a-máquina via **x402** e **WebAssembly** para lógica on-chain portável e determinística. Também atuo com **provas de conhecimento zero (ZK)** para manter operações comercialmente sensíveis privadas, porém verificáveis.
 
-Em paralelo ao protocolo, construo o **nucleo de liquidacao e clearing do EnergyPay** - um produto-carro-chefe ainda em **stealth** (detalhes reservados ate o lancamento).
+Em paralelo ao protocolo, construo o **núcleo de liquidação e clearing da EnergyPay** - um produto-carro-chefe ainda em **stealth** (detalhes reservados até o lançamento).
 
-- Construindo a **EnergyPay** - trilhos de liquidacao para o ACL, do testnet a mainnet
-- Desenvolvendo o **nucleo de liquidacao do EnergyPay** - um produto ainda nao lancado (stealth)
-- Pesquisando **provas ZK** para mercados de energia privados e verificaveis
-- Sediado em **Petropolis, Rio de Janeiro** - construindo para o Web3 global e o setor eletrico brasileiro
+- Construindo a **EnergyPay** - trilhos de liquidação para o ACL, da testnet à mainnet
+- Desenvolvendo o **núcleo de liquidação da EnergyPay** - um produto ainda não lançado (stealth)
+- Pesquisando **provas ZK** para mercados de energia privados e verificáveis
+- Sediado em **Petrópolis, Rio de Janeiro** - construindo para o Web3 global e o setor elétrico brasileiro
 
 </details>
 
@@ -170,6 +170,31 @@ Em paralelo ao protocolo, construo o **nucleo de liquidacao e clearing do Energy
 
 <br/>
 
+<div align="center">
+
+### Stellar Builder Summit SP 2026 - Builds
+
+</div>
+
+A family of open-source kits exploring confidential settlement, ramps, yield and agent payments on Stellar:
+
+- [**energypay-b2b-confidential**](https://github.com/beto-rocha-blockchain/energypay-b2b-confidential) - confidential B2B settlement gate for Brazil's free energy market (Rust)
+- [**energypay-confidential-wallet**](https://github.com/beto-rocha-blockchain/energypay-confidential-wallet) - confidential-token wallet + durable event indexer
+- [**energypay-ramp-kit**](https://github.com/beto-rocha-blockchain/energypay-ramp-kit) - multi-anchor LATAM ramp router, SEP-38 as the conformance baseline
+- [**energypay-tesouro-yield**](https://github.com/beto-rocha-blockchain/energypay-tesouro-yield) - Brazil-first stablebond yield app separating real yield from FX
+- [**energypay-x402-kit**](https://github.com/beto-rocha-blockchain/energypay-x402-kit) - reusable x402 paywall middleware + agent-payable energy data API
+- [**stellar-agent-pay**](https://github.com/beto-rocha-blockchain/stellar-agent-pay) - CLI plugin completing the x402 pay-unlock loop from the terminal
+
+<div align="center">
+
+### Continuous Learning
+
+</div>
+
+Recent training with **Sebrae** (2026), in the Serratec innovation ecosystem: Blockchain as a Market Differentiator · Web3 & AI Applied to Business · Finance for Startups & Bio · Conecta Capital. Details on [LinkedIn](https://www.linkedin.com/in/robertoblockchainresources).
+
+<br/>
+
 <!-- ===================== GITHUB ACTIVITY ===================== -->
 <div align="center">
 
@@ -216,7 +241,7 @@ Em paralelo ao protocolo, construo o **nucleo de liquidacao e clearing do Energy
   </a>
 </p>
 
-<sub><b>Building the settlement layer for energy.</b> &nbsp;·&nbsp; <i>Construindo a camada de liquidacao para energia.</i></sub>
+<sub><b>Building the settlement layer for energy.</b> &nbsp;·&nbsp; <i>Construindo a camada de liquidação para energia.</i></sub>
 
 </div>
 
