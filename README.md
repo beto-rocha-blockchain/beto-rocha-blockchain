@@ -30,6 +30,8 @@
 
 <p align="center">🏆 <b>4th place - HackMeridian 2025</b> (<a href="https://github.com/beto-rocha-blockchain/amber-trade">Ambar Trade</a>) &nbsp;·&nbsp; <b>6th place - ZK Verify 2025</b> (<a href="https://github.com/beto-rocha-blockchain/EnerTradeZK">EnerTradeZK</a>) &nbsp;·&nbsp; HackMeridian 2026, Lisbon (<a href="https://github.com/beto-rocha-blockchain/ficha-stellar">Ficha</a>)</p>
 
+<p align="center">⭐ <b>Flagship project: <a href="https://github.com/beto-rocha-blockchain/energypay-protocol-mainnet">EnergyPay on Stellar Mainnet</a></b> - the B2B settlement platform I built end to end and run in production.</p>
+
 </div>
 
 <!-- ===================== ABOUT ===================== -->
@@ -135,7 +137,7 @@ Em paralelo ao protocolo, construo o **núcleo de liquidação e clearing da Ene
   <tbody>
     <tr>
       <td><a href="https://github.com/beto-rocha-blockchain/energypay-protocol-mainnet"><b>energypay-protocol-mainnet</b></a></td>
-      <td>EnergyPay's B2B settlement platform on Stellar Mainnet, built end to end: React 19 + TypeScript frontend, Node.js/Express backend, PostgreSQL (Supabase), JWT/RBAC, third-party integrations and an audit dashboard with verifiable evidence for every settlement.</td>
+      <td><b>My flagship project.</b> EnergyPay's B2B settlement platform on Stellar Mainnet, built end to end: React 19 + TypeScript frontend, Node.js/Express backend, PostgreSQL (Supabase), JWT/RBAC, third-party integrations and an audit dashboard with verifiable evidence for every settlement.</td>
       <td align="center"><a href="https://github.com/beto-rocha-blockchain/energypay-protocol-mainnet/stargazers"><img src="https://img.shields.io/github/stars/beto-rocha-blockchain/energypay-protocol-mainnet?style=flat&labelColor=0D1117&color=39D353" alt="Stars" /></a></td>
       <td align="center"><img src="https://img.shields.io/github/languages/top/beto-rocha-blockchain/energypay-protocol-mainnet?style=flat&labelColor=0D1117&color=22D3EE" alt="Top language" /></td>
     </tr>
