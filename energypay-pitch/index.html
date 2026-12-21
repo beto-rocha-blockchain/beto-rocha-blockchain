@@ -118,16 +118,21 @@ pagina:location.href,
 data_hora:new Date().toISOString(),
 dispositivo:navigator.userAgent
 };
+var revealed=false;
 function reveal(){
+if(revealed)return;
+revealed=true;
 document.getElementById("gate").style.display="none";
 document.getElementById("content").style.display="block";
 window.scrollTo(0,0);
 }
-fetch("https://formsubmit.co/ajax/roberto.blockchainresources@gmail.com",{
+var envio=fetch("https://formsubmit.co/ajax/roberto.blockchainresources@gmail.com",{
 method:"POST",
 headers:{"Content-Type":"application/json","Accept":"application/json"},
-body:JSON.stringify(data)
-}).then(function(){reveal();}).catch(function(){reveal();});
+body:JSON.stringify(data),
+keepalive:true
+}).catch(function(){});
+Promise.race([envio,new Promise(function(resolve){setTimeout(resolve,2500);})]).then(reveal,reveal);
 });
 })();
 </script>
