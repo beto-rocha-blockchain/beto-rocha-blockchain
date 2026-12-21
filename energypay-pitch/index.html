@@ -276,6 +276,13 @@ body.presenting #content{display:block}
 @media(max-width:760px){.lang-switch{top:10px;right:10px}.lang-switch button{padding:5px 8px;font-size:11px}}
 .access-consent a,.consent a,.check a{color:#00C8EE;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:760px){#gate{flex-direction:column;padding-bottom:28px}.gate-foot{position:static;margin:22px auto 4px;max-width:520px;line-height:1.6}}
+
+/* ajuste fino mobile: lockup logo+nome sem encostar no seletor de idioma */
+@media(max-width:760px){
+ #gate{padding-top:78px}
+ #gate .brand-lockup{font-size:clamp(30px,9.2vw,44px);max-width:100%}
+ .founder .brand-lockup{font-size:clamp(22px,6.8vw,26px);max-width:100%}
+}
 </style>
 </head>
 <body>
