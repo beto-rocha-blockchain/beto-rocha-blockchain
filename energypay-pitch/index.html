@@ -264,6 +264,11 @@ body.presenting #content{display:block}
  .arrow{bottom:12px;width:46px;height:52px;z-index:40}
  .arrow.next{right:12px}.arrow.prev{left:12px}
 }
+
+.contact-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.contact-btns a{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:10px;border:1.5px solid #00C8EE;color:#00C8EE;font-weight:700;text-decoration:none;font-size:clamp(15px,1.9vw,19px)}
+.contact-btns a:hover,.contact-btns a:focus-visible{background:rgba(0,200,238,.12)}
+@media(max-width:760px){.contact-btns{flex-direction:column;align-items:stretch}.contact-btns a{min-height:52px}}
 </style>
 </head>
 <body>
@@ -364,9 +369,9 @@ body.presenting #content{display:block}
 <a class="btn" href="mailto:roberto.blockchainresources@gmail.com?subject=EnergyPay%20%E2%80%94%20reuni%C3%A3o%20de%2030%20minutos">Agendar reunião de 30 minutos</a>
 <a class="alt" href="https://energypay-protocol-mainnet.vercel.app" target="_blank" rel="noopener">Ver a plataforma ao vivo</a>
 </div>
-<div class="links">
-<a href="mailto:roberto.blockchainresources@gmail.com">roberto.blockchainresources@gmail.com</a><br>
-<a href="https://www.linkedin.com/in/robertoblockchainresources" target="_blank" rel="noopener">linkedin.com/in/robertoblockchainresources</a>
+<div class="contact-btns">
+<a class="alt" href="mailto:roberto.blockchainresources@gmail.com?subject=EnergyPay%20%E2%80%94%20contato%20ap%C3%B3s%20a%20apresenta%C3%A7%C3%A3o&body=Ol%C3%A1%2C%20Roberto%2C%0A%0AVi%20a%20apresenta%C3%A7%C3%A3o%20da%20EnergyPay%20e%20gostaria%20de%20conversar%20sobre%20a%20plataforma.%0A%0ANome%3A%0AEmpresa%3A%0A%0AObrigado%21">Enviar e-mail</a>
+<a class="alt" href="https://www.linkedin.com/in/robertoblockchainresources" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 
 <div class="foot">EnergyPay © 2026 Roberto Pimentel · Material confidencial · Não reproduzir ou reutilizar sem autorização</div>
