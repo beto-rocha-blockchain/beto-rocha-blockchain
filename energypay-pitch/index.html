@@ -150,6 +150,16 @@ body.presenting #content{display:block}
  .slide.cover .sub{font-size:15px;max-width:34ch;margin-top:12px}
  .slide.cover .who{font-size:13px;margin-top:16px}
 }
+
+/* acesso com Google */
+#google-btn{display:flex;justify-content:center;margin:18px 0 4px;min-height:44px}
+#google-btn>div{max-width:100%}
+.google-msg{display:none;margin-top:12px;padding:12px 14px;border:1px solid rgba(255,180,84,.55);background:rgba(80,48,8,.35);border-radius:8px;color:#ffd9a3;font-size:14px;line-height:1.45}
+.google-msg.show{display:block}
+.divider{display:flex;align-items:center;gap:14px;margin:20px 0 4px;color:#8fa3bf;font-size:13px;text-transform:uppercase;letter-spacing:.14em}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:#2a3d63}
+.access-consent{color:#aebdd2;font-size:13.5px;line-height:1.5;margin-top:14px}
+.access-consent a,.consent a{color:#00C8EE}
 </style>
 </head>
 <body>
@@ -163,13 +173,17 @@ body.presenting #content{display:block}
 </div>
 <div class="card">
 <h1>Apresentação da EnergyPay</h1>
-<p class="lead">Para acessar a apresentação, informe seus dados. Leva menos de um minuto e o conteúdo abre aqui mesmo, nesta página.</p>
+<p class="lead">Para acessar a apresentação, continue com o Google ou informe seus dados. Leva menos de um minuto e o conteúdo abre aqui mesmo, nesta página.</p>
+<div id="google-btn" aria-label="Continuar com o Google"></div>
+<p class="google-msg" id="google-msg" role="alert"></p>
+<p class="access-consent">Ao continuar com o Google ou enviar o formulário, você autoriza o uso do seu nome e e-mail para registro de acesso a esta apresentação e contato sobre a EnergyPay, conforme a <a href="privacidade.html">Política de Privacidade</a> e a LGPD.</p>
+<div class="divider" aria-hidden="true"><span>ou</span></div>
 <form id="pitch-form">
 <label for="nome">Nome completo</label>
 <input id="nome" name="nome" type="text" autocomplete="name" required>
 <label for="email">E-mail</label>
 <input id="email" name="email" type="email" autocomplete="email" required>
-<label class="consent"><input id="consent" type="checkbox" required><span>Autorizo o uso dos dados informados para registro de acesso a esta apresentação e contato sobre a EnergyPay, conforme a LGPD.</span></label>
+<label class="consent"><input id="consent" type="checkbox" required><span>Autorizo o uso dos dados informados, via Google ou formulário, para registro de acesso a esta apresentação e contato sobre a EnergyPay, conforme a <a href="privacidade.html">Política de Privacidade</a> e a LGPD.</span></label>
 <button id="submit" type="submit">Acessar a apresentação</button>
 <p class="note">Material confidencial de Roberto Pimentel, Fundador e desenvolvedor da EnergyPay.</p>
 </form>
@@ -264,25 +278,10 @@ body.presenting #content{display:block}
 </div>
 </main>
 
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function(){
 var ref=new URLSearchParams(location.search).get("ref")||"direto";
-var form=document.getElementById("pitch-form");
-form.addEventListener("submit",function(e){
-e.preventDefault();
-var btn=document.getElementById("submit");
-btn.disabled=true;btn.textContent="Registrando acesso...";
-var data={
-access_key:"a5e31418-5ad8-47e2-a485-b458ee5591ed",
-subject:"EnergyPay pitch - novo acesso ("+ref+")",
-from_name:"EnergyPay Pitch Access",
-nome:document.getElementById("nome").value.trim(),
-email:document.getElementById("email").value.trim(),
-ref:ref,
-pagina:location.href,
-data_hora:new Date().toISOString(),
-dispositivo:navigator.userAgent
-};
 var revealed=false;
 function reveal(){
 if(revealed)return;
@@ -292,14 +291,88 @@ document.getElementById("content").style.display="block";
 document.body.classList.add("presenting");
 window.scrollTo(0,0);
 }
+function registrar(nome,email,metodo){
+var data={
+access_key:"a5e31418-5ad8-47e2-a485-b458ee5591ed",
+subject:"EnergyPay pitch - novo acesso ("+ref+")",
+from_name:"EnergyPay Pitch Access",
+nome:nome,
+email:email,
+metodo:metodo,
+ref:ref,
+pagina:location.href,
+data_hora:new Date().toISOString(),
+dispositivo:navigator.userAgent
+};
 var envio=fetch("https://api.web3forms.com/submit",{
 method:"POST",
 headers:{"Content-Type":"application/json","Accept":"application/json"},
 body:JSON.stringify(data),
 keepalive:true
 }).catch(function(){});
-Promise.race([envio,new Promise(function(resolve){setTimeout(resolve,2500);})]).then(reveal,reveal);
+return Promise.race([envio,new Promise(function(resolve){setTimeout(resolve,2500);})]).then(reveal,reveal);
+}
+var form=document.getElementById("pitch-form");
+form.addEventListener("submit",function(e){
+e.preventDefault();
+var btn=document.getElementById("submit");
+btn.disabled=true;btn.textContent="Registrando acesso...";
+registrar(document.getElementById("nome").value.trim(),document.getElementById("email").value.trim(),"Formulário (nome e e-mail)");
 });
+function mostrarAvisoGoogle(texto){
+var msg=document.getElementById("google-msg");
+msg.textContent=texto;
+msg.classList.add("show");
+}
+function decodificarJwt(token){
+var parte=token.split(".")[1];
+if(!parte)throw new Error("token inválido");
+parte=parte.replace(/-/g,"+").replace(/_/g,"/");
+while(parte.length%4)parte+="=";
+var json=decodeURIComponent(atob(parte).split("").map(function(c){
+return "%"+("00"+c.charCodeAt(0).toString(16)).slice(-2);
+}).join(""));
+return JSON.parse(json);
+}
+function aoContinuarComGoogle(resposta){
+try{
+var dados=decodificarJwt(resposta.credential||"");
+var verificado=dados.email_verified===true||dados.email_verified==="true";
+if(!verificado||!dados.email){
+mostrarAvisoGoogle("Não foi possível confirmar um e-mail verificado nessa conta Google. Use outra conta ou preencha nome e e-mail abaixo.");
+return;
+}
+registrar(dados.name||"",dados.email,"Google (e-mail verificado)");
+}catch(e){
+mostrarAvisoGoogle("Não foi possível validar o acesso com o Google. Tente novamente ou preencha nome e e-mail abaixo.");
+}
+}
+function iniciarGoogle(){
+if(!(window.google&&google.accounts&&google.accounts.id))return false;
+google.accounts.id.initialize({
+client_id:"360462187366-q60adhv4rtf0fi72u00ks0glhhqvcao8.apps.googleusercontent.com",
+callback:aoContinuarComGoogle
+});
+var caixa=document.getElementById("google-btn");
+google.accounts.id.renderButton(caixa,{
+type:"standard",
+theme:"filled_black",
+size:"large",
+text:"continue_with",
+shape:"rectangular",
+logo_alignment:"left",
+locale:"pt-BR",
+width:Math.min(400,Math.max(240,caixa.clientWidth||400))
+});
+return true;
+}
+if(!iniciarGoogle()){
+var tentativas=0;
+var espera=setInterval(function(){
+tentativas++;
+if(iniciarGoogle()||tentativas>50)clearInterval(espera);
+},200);
+}
 })();
 </script>
 <script>
