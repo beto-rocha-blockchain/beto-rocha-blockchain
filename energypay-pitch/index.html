@@ -374,7 +374,7 @@ body.presenting #content{display:block}
 <p data-i18n="s5.p3"><b>Roberto Pimentel — Fundador e desenvolvedor da EnergyPay</b></p>
 </div>
 <div class="cta-btns">
-<a class="btn" id="mail-meeting" href="mailto:roberto.blockchainresources@gmail.com?subject=EnergyPay%20%E2%80%94%20reuni%C3%A3o%20de%2030%20minutos" data-i18n="s5.meeting">Agendar reunião de 30 minutos</a>
+<a class="btn" id="mail-meeting" href="https://calendar.app.google/xj9gqAXU9vDVum118" target="_blank" rel="noopener" data-i18n="s5.meeting">Agendar reunião de 30 minutos</a>
 <a class="alt" href="https://energypay-protocol-mainnet.vercel.app" target="_blank" rel="noopener" data-i18n="s5.live">Ver a plataforma ao vivo</a>
 </div>
 <div class="contact-btns">
@@ -427,7 +427,6 @@ function apply(lang){
  document.querySelectorAll("[data-i18n]").forEach(function(el){el.innerHTML=window.EP_T(el.getAttribute("data-i18n"));});
  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){el.setAttribute("aria-label",window.EP_T(el.getAttribute("data-i18n-aria")));});
  document.querySelectorAll("[data-i18n-alt]").forEach(function(el){el.setAttribute("alt",window.EP_T(el.getAttribute("data-i18n-alt")));});
- var mm=document.getElementById("mail-meeting");if(mm)mm.href=mailto("mail.meeting.subject","mail.meeting.body");
  var mc=document.getElementById("mail-contact");if(mc)mc.href=mailto("mail.contact.subject","mail.contact.body");
  document.querySelectorAll(".lang-switch button").forEach(function(b){
    var on=b.getAttribute("data-lang")===lang;
