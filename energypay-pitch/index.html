@@ -254,6 +254,16 @@ body.presenting #content{display:block}
  .slide.founder .links{font-size:12.5px;line-height:1.8}
  .hud{bottom:14px}
 }
+
+/* ===== correcao celular: barra de navegacao sem sobrepor conteudo ===== */
+@media(max-width:760px){
+ .slide{padding-bottom:158px}
+ .slide.platform,.slide.founder{padding-bottom:158px}
+ .slide .foot,.slide.founder .foot,.slide.platform .foot{padding:0 56px;margin-bottom:6px}
+ .hud{bottom:0;left:0;right:0;padding:26px 70px 14px;background:linear-gradient(0deg,rgba(7,13,26,.97) 62%,rgba(7,13,26,.85) 82%,transparent)}
+ .arrow{bottom:12px;width:46px;height:52px;z-index:40}
+ .arrow.next{right:12px}.arrow.prev{left:12px}
+}
 </style>
 </head>
 <body>
