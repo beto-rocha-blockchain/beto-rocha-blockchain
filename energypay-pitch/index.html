@@ -277,6 +277,7 @@ body.presenting #content{display:block}
 <input id="nome" name="nome" type="text" autocomplete="name" required>
 <label for="email">E-mail</label>
 <input id="email" name="email" type="email" autocomplete="email" required>
+<p class="google-msg" id="email-msg" role="alert"></p>
 <label class="consent"><input id="consent" type="checkbox" required><span>Autorizo o uso dos dados informados, via Google ou formulário, para registro de acesso a esta apresentação e contato sobre a EnergyPay, conforme a <a href="privacidade.html">Política de Privacidade</a> e a LGPD.</span></label>
 <button id="submit" type="submit">Acessar a apresentação</button>
 <p class="note">Material confidencial de Roberto Pimentel, Fundador e desenvolvedor da EnergyPay.</p>
@@ -404,11 +405,61 @@ keepalive:true
 return Promise.race([envio,new Promise(function(resolve){setTimeout(resolve,2500);})]).then(reveal,reveal);
 }
 var form=document.getElementById("pitch-form");
+var DOMINIOS_DESCARTAVEIS=["mailinator.com","tempmail.com","temp-mail.org","guerrillamail.com","guerrillamail.net","10minutemail.com","10minutemail.net","yopmail.com","throwawaymail.com","getnada.com","nada.email","dispostable.com","fakeinbox.com","maildrop.cc","sharklasers.com","grr.la","spam4.me","trashmail.com","trashmail.net","mytemp.email","tempinbox.com","mohmal.com","emailondeck.com","burnermail.io","inboxkitten.com","mailnesia.com","spamgourmet.com","anonaddy.me","duck.com","simplelogin.com","relay.firefox.com","privaterelay.appleid.com","tutanota.com","protonmail.com","proton.me","cock.li","mail.tm","1secmail.com","1secmail.net","1secmail.org","vjuum.com","laafd.com","emltmp.com","tmpmail.org","tmpmail.net","minutemail.com","deadaddress.com","binkmail.com","bobmail.info","safetymail.info","filzmail.com","mt2015.com","thankyou2010.com","trash2009.com","meltmail.com","temporaryemail.net","temporaryinbox.com","disposablemail.com","spambox.us","spambog.com","spambog.de","spambog.ru","mailcatch.com","mailexpire.com","maileater.com","mailin8r.com","mailnull.com","mailshell.com","spamfree24.org","spamfree24.de","spamfree24.eu","spamfree24.info","spamfree24.net"];
+var CORRECOES={"gmail.con":"gmail.com","gmial.com":"gmail.com","gamil.com":"gmail.com","gmail.com.br":"gmail.com","gmail.co":"gmail.com","googlemail.con":"googlemail.com","hotmail.con":"hotmail.com","hotmial.com":"hotmail.com","hotmail.com.br":"hotmail.com","outlook.con":"outlook.com","outlook.com.br":"outlook.com","yahoo.con":"yahoo.com","yahoo.com.br":"yahoo.com","icloud.con":"icloud.com","uol.con.br":"uol.com.br","bol.con.br":"bol.com.br","terra.con.br":"terra.com.br","ig.con.br":"ig.com.br","live.con":"live.com","msn.con":"msn.com","protonmail.con":"protonmail.com"};
+function mostrarAvisoEmail(texto){
+var msg=document.getElementById("email-msg");
+msg.textContent=texto;
+msg.classList.toggle("show",!!texto);
+}
+function consultarDns(dominio,tipo){
+var ctrl=("AbortController" in window)?new AbortController():null;
+var timer=ctrl?setTimeout(function(){ctrl.abort();},4000):null;
+return fetch("https://dns.google/resolve?name="+encodeURIComponent(dominio)+"&type="+tipo,{headers:{"Accept":"application/dns-json"},signal:ctrl?ctrl.signal:undefined})
+.then(function(r){return r.json();})
+.then(function(j){if(timer)clearTimeout(timer);return j;})
+.catch(function(e){if(timer)clearTimeout(timer);throw e;});
+}
+function dominioRecebeEmail(dominio){
+return consultarDns(dominio,"MX").then(function(j){
+if(j.Status===3)return false;
+var respostas=(j.Answer||[]).filter(function(a){return a.type===15;});
+var mxValido=respostas.some(function(a){return !/^\s*0\s+\.\s*$/.test(a.data||"");});
+if(mxValido)return true;
+if(respostas.length)return false;
+return consultarDns(dominio,"A").then(function(j2){
+if(j2.Status===3)return false;
+return (j2.Answer||[]).some(function(a){return a.type===1;});
+});
+});
+}
+function validarEmail(email){
+var m=/^[^\s@]+@([^\s@]+\.[^\s@]{2,})$/.exec(email);
+if(!m)return Promise.resolve("Informe um e-mail válido, por exemplo nome@empresa.com.br.");
+var dominio=m[1].toLowerCase();
+if(CORRECOES[dominio])return Promise.resolve("Você quis dizer "+email.split("@")[0]+"@"+CORRECOES[dominio]+"? Corrija o e-mail para continuar.");
+if(DOMINIOS_DESCARTAVEIS.indexOf(dominio)>=0)return Promise.resolve("E-mails temporários/descartáveis não são aceitos. Use seu e-mail pessoal ou corporativo, ou continue com o Google.");
+return dominioRecebeEmail(dominio).then(function(ok){
+return ok?"":"O domínio "+dominio+" não parece receber e-mails. Confira se digitou o e-mail corretamente.";
+}).catch(function(){return "";});
+}
 form.addEventListener("submit",function(e){
 e.preventDefault();
 var btn=document.getElementById("submit");
-btn.disabled=true;btn.textContent="Registrando acesso...";
-registrar(document.getElementById("nome").value.trim(),document.getElementById("email").value.trim(),"Formulário (nome e e-mail)");
+var campoEmail=document.getElementById("email");
+var email=campoEmail.value.trim().toLowerCase();
+mostrarAvisoEmail("");
+btn.disabled=true;btn.textContent="Verificando e-mail...";
+validarEmail(email).then(function(erro){
+if(erro){
+mostrarAvisoEmail(erro);
+btn.disabled=false;btn.textContent="Acessar a apresentação";
+campoEmail.focus();
+return;
+}
+btn.textContent="Registrando acesso...";
+registrar(document.getElementById("nome").value.trim(),email,"Formulário (nome e e-mail)");
+});
 });
 function mostrarAvisoGoogle(texto){
 var msg=document.getElementById("google-msg");
