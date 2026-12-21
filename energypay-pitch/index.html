@@ -236,9 +236,9 @@ e.preventDefault();
 var btn=document.getElementById("submit");
 btn.disabled=true;btn.textContent="Registrando acesso...";
 var data={
-_subject:"EnergyPay pitch — novo acesso ("+ref+")",
-_template:"table",
-_captcha:"false",
+access_key:"a5e31418-5ad8-47e2-a485-b458ee5591ed",
+subject:"EnergyPay pitch - novo acesso ("+ref+")",
+from_name:"EnergyPay Pitch Access",
 nome:document.getElementById("nome").value.trim(),
 email:document.getElementById("email").value.trim(),
 ref:ref,
@@ -255,7 +255,7 @@ document.getElementById("content").style.display="block";
 document.body.classList.add("presenting");
 window.scrollTo(0,0);
 }
-var envio=fetch("https://formsubmit.co/ajax/roberto.blockchainresources@gmail.com",{
+var envio=fetch("https://api.web3forms.com/submit",{
 method:"POST",
 headers:{"Content-Type":"application/json","Accept":"application/json"},
 body:JSON.stringify(data),
